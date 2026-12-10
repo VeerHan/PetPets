@@ -1,0 +1,36 @@
+{
+  "color": [
+    {
+      "name": "room_scene",
+      "value": "#E4EFDB"
+    },
+    {
+      "name": "room_paper",
+      "value": "#F4F3EA"
+    },
+    {
+      "name": "room_ink",
+      "value": "#203127"
+    },
+    {
+      "name": "room_muted",
+      "value": "#4F5F53"
+    },
+    {
+      "name": "room_control",
+      "value": "#E5EADC"
+    },
+    {
+      "name": "room_accent",
+      "value": "#3D5946"
+    },
+    {
+      "name": "room_on_accent",
+      "value": "#F6FAF1"
+    },
+    {
+      "name": "room_edge",
+      "value": "#D8DFD0"
+    }
+  ]
+}

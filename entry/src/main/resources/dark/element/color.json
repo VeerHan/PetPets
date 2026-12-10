@@ -1,0 +1,32 @@
+{
+  "color": [
+    {
+      "name": "room_paper",
+      "value": "#151F1A"
+    },
+    {
+      "name": "room_ink",
+      "value": "#E8EFE5"
+    },
+    {
+      "name": "room_muted",
+      "value": "#B4C2B7"
+    },
+    {
+      "name": "room_control",
+      "value": "#2C3A31"
+    },
+    {
+      "name": "room_accent",
+      "value": "#BFD5BA"
+    },
+    {
+      "name": "room_on_accent",
+      "value": "#233628"
+    },
+    {
+      "name": "room_edge",
+      "value": "#3C4B41"
+    }
+  ]
+}

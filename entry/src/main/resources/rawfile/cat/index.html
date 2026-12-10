@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' resource:; img-src 'self' resource:; media-src 'self'; style-src 'self' resource:">
+  <title>摸摸小动物</title>
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="animals.js" defer></script>
+  <script src="coat-data.js" defer></script>
+  <script src="animal-masks.js" defer></script>
+  <script src="tail-data.js" defer></script>
+  <script src="animal-tails.js" defer></script>
+  <script src="tail-renderer.js" defer></script>
+  <script src="fur-data.js" defer></script>
+  <script src="animal-fur-data.js" defer></script>
+  <script src="cat-renderer.js" defer></script>
+  <script src="hand-renderer.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="game-icons.js" defer></script>
+  <script src="pet-medals.js" defer></script>
+  <script src="pet-audio.js" defer></script>
+  <script src="pet-effects.js" defer></script>
+  <script src="pet-game.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <div class="stage" id="stage" tabindex="0" aria-label="单指抚摸，双指缩放。空格也可以抚摸。" aria-keyshortcuts="Space T">
+    <div id="scene" aria-hidden="true">
+      <div id="habitat"></div>
+      <div class="animal-layer">
+        <canvas id="tail"></canvas>
+        <canvas id="cat"></canvas>
+      </div>
+      <canvas id="hand"></canvas>
+    </div>
+    <div class="veil"></div>
+    <div id="loading" role="status" aria-label="正在加载动物和场景">
+      <div class="loading-paws" aria-hidden="true">
+        <span data-icon="paw"></span><span data-icon="paw"></span><span data-icon="paw"></span>
+      </div>
+    </div>
+    <p id="load-error" role="status" hidden>动物画面加载失败，点「随机遇见」重试</p>
+  </div>
+  <header class="game-header">
+    <h1>
+      <span class="game-header-mark" data-icon="paw" aria-hidden="true"></span>
+      <img class="game-wordmark" src="game-art/wordmark.webp" alt="摸摸小动物">
+    </h1>
+  </header>
+  <div class="utilities">
+    <button class="game-button" data-panel="about" aria-label="关于" title="关于"><span data-icon="info"></span></button>
+    <button id="sound" class="game-button" aria-label="关闭音效" aria-pressed="true" title="音效"></button>
+  </div>
+  <footer class="dock">
+    <nav aria-label="游戏菜单">
+      <button class="game-button" data-panel="dress" aria-label="装扮" title="装扮"><span data-icon="shirt"></span></button>
+      <button class="game-button" data-panel="places" aria-label="场景" title="场景"><span data-icon="map"></span></button>
+      <button class="game-button" data-panel="medals" aria-label="勋章" title="勋章"><span data-icon="medal"></span><span id="medal-dot" aria-hidden="true" hidden></span></button>
+    </nav>
+    <div class="encounter-tools">
+      <output id="zoom-level" aria-hidden="true" hidden>100%</output>
+      <button id="meet" class="game-button encounter" aria-label="随机遇见" title="随机遇见"><span data-icon="dice"></span></button>
+    </div>
+  </footer>
+  <div class="shade" id="shade" hidden>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+      <div class="panel-head">
+        <div class="panel-title"><span id="panel-icon"></span><h2 id="panel-title"></h2></div>
+        <button class="glass" id="close" aria-label="关闭"><span data-icon="close"></span></button>
+      </div>
+      <div id="panel-body"></div>
+    </section>
+  </div>
+  <div class="shade inspect-shade" id="medal-inspect" hidden>
+    <section class="panel inspect-panel" role="dialog" aria-modal="true" aria-labelledby="inspect-title"
+      aria-describedby="inspect-condition" tabindex="-1">
+      <div class="panel-head">
+        <div class="panel-title"><span id="inspect-emblem"></span><h2 id="inspect-title"></h2></div>
+        <button class="glass" id="inspect-close" aria-label="关闭勋章详情"><span data-icon="close"></span></button>
+      </div>
+      <div class="inspect-body">
+        <p id="inspect-condition"></p>
+        <label>解锁进度 <strong id="inspect-progress-label"></strong><progress id="inspect-progress"></progress></label>
+      </div>
+    </section>
+  </div>
+  <section class="award" id="award" role="dialog" aria-modal="true" aria-labelledby="award-title" hidden>
+    <canvas id="ribbons" aria-hidden="true"></canvas>
+    <div class="award-card">
+      <p class="award-label">获得勋章</p>
+      <div id="award-medals"></div>
+      <h2 id="award-title"></h2>
+      <p id="award-detail"></p>
+      <button id="award-close" class="accent-button">继续</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
